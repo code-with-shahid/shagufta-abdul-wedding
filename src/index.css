@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@theme {
+  --color-powder: #dcebf7;
+  --color-sky: #b7d2e9;
+  --color-navy: #172344;
+  --color-muted: #7898b5;
+  --color-botanical: #829b7d;
+  --color-mist: #f5f7fa;
+  --color-ivory: #fbfcfe;
+  --font-display: "Cormorant Garamond", "Palatino Linotype", Palatino, serif;
+  --font-script: "Great Vibes", "Allura", cursive;
+  --font-body: Inter, Lato, system-ui, sans-serif;
+  --font-arabic: Amiri, "Scheherazade New", "Noto Naskh Arabic", serif;
+}
+
+:root {
+  color-scheme: light;
+  --shadow-soft: 0 18px 50px rgba(23, 35, 68, 0.12);
+  --shadow-card: 0 24px 60px rgba(23, 35, 68, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: #172344;
+  background: #f5f7fa;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid #172344;
+  outline-offset: 3px;
+}
+
+.paper {
+  background-color: #f7fbfe;
+  background-image:
+    radial-gradient(rgba(23, 35, 68, 0.035) 0.6px, transparent 0.6px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(220, 235, 247, 0.35));
+  background-size: 7px 7px, 100% 100%;
+}
+
+.islamic-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='none' stroke='%237898B5' stroke-width='0.8' opacity='0.28'%3E%3Cpath d='M44 8 L53 35 L80 44 L53 53 L44 80 L35 53 L8 44 L35 35Z'/%3E%3Crect x='24' y='24' width='40' height='40' transform='rotate(45 44 44)'/%3E%3Ccircle cx='44' cy='44' r='4'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.arch-card {
+  border-radius: 10.5rem 10.5rem 1.75rem 1.75rem;
+}
+
+@media (min-width: 640px) {
+  .arch-card {
+    border-radius: 13rem 13rem 1.85rem 1.85rem;
+  }
+}
+
+.section-shell {
+  scroll-margin-top: 5.5rem;
+}
+
+.fine-border {
+  box-shadow:
+    inset 0 0 0 1px rgba(120, 152, 181, 0.45),
+    inset 0 0 0 7px rgba(255, 255, 255, 0.7),
+    inset 0 0 0 8px rgba(183, 210, 233, 0.7);
+}
+
+.music-bars span {
+  display: block;
+  width: 3px;
+  height: 8px;
+  border-radius: 999px;
+  background: currentColor;
+  animation: music-bar 0.9s ease-in-out infinite;
+}
+
+.music-bars span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.music-bars span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.music-bars span:nth-child(4) {
+  animation-delay: 0.45s;
+}
+
+@keyframes music-bar {
+  0%,
+  100% {
+    height: 6px;
+  }
+  50% {
+    height: 16px;
+  }
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+.float-soft {
+  animation: float-soft 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .float-soft,
+  .music-bars span {
+    animation: none !important;
+  }
+}
